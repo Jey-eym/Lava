@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LavadaSmart — Smart Laundry System</title>
+
+  <!-- Bootstrap 5 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <!-- Bootstrap Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" />
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ============================================================
+       TOP NAVIGATION BAR
+  ============================================================ -->
+  <nav class="navbar navbar-expand-lg ls-navbar sticky-top">
+    <div class="container-fluid px-4">
+
+      <!-- Brand -->
+      <a class="navbar-brand d-flex align-items-center gap-2" href="#">
+        <div class="brand-icon">
+          <i class="bi bi-water"></i>
+        </div>
+        <span class="brand-text">Lavada<span class="brand-accent">Smart</span></span>
+      </a>
+
+      <!-- Toggle for mobile -->
+      <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse"
+        data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false">
+        <i class="bi bi-list text-white fs-4"></i>
+      </button>
+
+      <!-- Nav Links -->
+      <div class="collapse navbar-collapse" id="mainNav">
+        <ul class="navbar-nav ms-auto gap-1">
+          <li class="nav-item">
+            <button class="nav-btn active" id="btnCustomer" onclick="showView('customer')">
+              <i class="bi bi-phone"></i> Customer View
+            </button>
+          </li>
+          <li class="nav-item">
+            <button class="nav-btn" id="btnAdmin" onclick="showView('admin')">
+              <i class="bi bi-speedometer2"></i> Admin Dashboard
+            </button>
+          </li>
+        </ul>
+
+        <!-- Live Clock -->
+        <div class="ls-clock ms-4">
+          <i class="bi bi-clock-fill me-1"></i>
+          <span id="liveClock">--:--:--</span>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Toast Container (top-right) -->
+  <div class="toast-container position-fixed top-0 end-0 p-3" style="z-index: 9999;">
+    <div id="lsToast" class="toast align-items-center text-white border-0" role="alert">
+      <div class="d-flex">
+        <div class="toast-body fw-semibold" id="toastMessage">
+          Notification
+        </div>
+        <button type="button" class="btn-close btn-close-white me-2 m-auto"
+          data-bs-dismiss="toast"></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================================================
+       MAIN CONTENT WRAPPER
+  ============================================================ -->
+  <main class="ls-main">
+
+    <!-- =========================================================
+         VIEW 1: CUSTOMER MOBILE VIEW
+    ========================================================= -->
+    <div id="viewCustomer" class="ls-view active">
+
+      <!-- Decorative background blobs -->
+      <div class="blob blob-1"></div>
+      <div class="blob blob-2"></div>
+
+      <div class="container py-4" style="max-width: 480px;">
+
+        <!-- HEADER: User Profile + QR Code -->
+        <div class="ls-card profile-card mb-4">
+          <div class="profile-top">
+            <div class="d-flex align-items-center gap-3">
+              <div class="avatar-ring">
+                <div class="avatar-inner">JD</div>
+              </div>
+              <div>
+                <p class="profile-label mb-0">Logged in as</p>
+                <h5 class="profile-name mb-0">Juan Dela Cruz</h5>
+                <span class="profile-badge">
+                  <i class="bi bi-shield-check-fill me-1"></i>Verified Member
+                </span>
+              </div>
+            </div>
+            <div class="qr-wrapper" title="Your unique QR Code">
+              <!-- Static QR Code generated via CSS art + SVG -->
+              <svg class="qr-svg" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                <!-- Outer frame corners -->
+                <rect x="5" y="5" width="30" height="30" rx="3" fill="none" stroke="#13B6EC" stroke-width="3.5"/>
+                <rect x="10" y="10" width="20" height="20" rx="1" fill="#13B6EC"/>
+                <rect x="65" y="5" width="30" height="30" rx="3" fill="none" stroke="#13B6EC" stroke-width="3.5"/>
+                <rect x="70" y="10" width="20" height="20" rx="1" fill="#13B6EC"/>
+                <rect x="5" y="65" width="30" height="30" rx="3" fill="none" stroke="#13B6EC" stroke-width="3.5"/>
+                <rect x="10" y="70" width="20" height="20" rx="1" fill="#13B6EC"/>
+                <!-- Data dots -->
+                <rect x="40" y="5" width="7" height="7" fill="#13B6EC"/>
+                <rect x="52" y="5" width="7" height="7" fill="#13B6EC"/>
+                <rect x="40" y="16" width="4" height="4" fill="#13B6EC"/>
+                <rect x="50" y="16" width="7" height="4" fill="#13B6EC"/>
+                <rect x="40" y="25" width="7" height="7" fill="#13B6EC"/>
+                <rect x="52" y="22" width="4" height="4" fill="#13B6EC"/>
+                <!-- Middle band -->
+                <rect x="5" y="40" width="7" height="7" fill="#13B6EC"/>
+                <rect x="16" y="40" width="4" height="4" fill="#13B6EC"/>
+                <rect x="24" y="40" width="7" height="7" fill="#13B6EC"/>
+                <rect x="40" y="40" width="7" height="7" fill="#13B6EC"/>
+                <rect x="52" y="40" width="4" height="7" fill="#13B6EC"/>
+                <rect x="60" y="40" width="7" height="4" fill="#13B6EC"/>
+                <rect x="72" y="40" width="7" height="7" fill="#13B6EC"/>
+                <rect x="84" y="40" width="7" height="7" fill="#13B6EC"/>
+                <!-- Bottom data -->
+                <rect x="40" y="52" width="7" height="7" fill="#13B6EC"/>
+                <rect x="52" y="52" width="4" height="4" fill="#13B6EC"/>
+                <rect x="60" y="52" width="7" height="7" fill="#13B6EC"/>
+                <rect x="40" y="64" width="4" height="4" fill="#13B6EC"/>
+                <rect x="48" y="64" width="7" height="7" fill="#13B6EC"/>
+                <rect x="60" y="64" width="4" height="7" fill="#13B6EC"/>
+                <rect x="68" y="64" width="7" height="4" fill="#13B6EC"/>
+                <rect x="80" y="60" width="4" height="4" fill="#13B6EC"/>
+                <rect x="88" y="64" width="7" height="7" fill="#13B6EC"/>
+                <rect x="40" y="76" width="7" height="7" fill="#13B6EC"/>
+                <rect x="52" y="76" width="4" height="7" fill="#13B6EC"/>
+                <rect x="72" y="76" width="7" height="7" fill="#13B6EC"/>
+                <rect x="84" y="80" width="7" height="7" fill="#13B6EC"/>
+                <rect x="40" y="88" width="4" height="7" fill="#13B6EC"/>
+                <rect x="50" y="88" width="7" height="7" fill="#13B6EC"/>
+                <rect x="62" y="88" width="4" height="7" fill="#13B6EC"/>
+              </svg>
+              <p class="qr-label">Scan Me</p>
+            </div>
+          </div>
+          <div class="profile-meta d-flex gap-3 mt-3">
+            <span class="meta-chip"><i class="bi bi-bag-fill me-1"></i>Order #LS9024</span>
+            <span class="meta-chip"><i class="bi bi-calendar3 me-1"></i>Mar 06, 2026</span>
+          </div>
+        </div>
+
+        <!-- ORDER STATUS TRACKER -->
+        <div class="ls-card mb-4">
+          <div class="card-section-label">
+            <i class="bi bi-list-check me-2"></i>Order Status
+          </div>
+
+          <!-- Step Labels -->
+          <div class="stepper-wrapper mb-3">
+            <div class="stepper-step" id="step-0">
+              <div class="step-icon"><i class="bi bi-inbox-fill"></i></div>
+              <span class="step-label">Intake</span>
+            </div>
+            <div class="stepper-line"></div>
+            <div class="stepper-step" id="step-1">
+              <div class="step-icon"><i class="bi bi-droplet-fill"></i></div>
+              <span class="step-label">Washing</span>
+            </div>
+            <div class="stepper-line"></div>
+            <div class="stepper-step" id="step-2">
+              <div class="step-icon"><i class="bi bi-wind"></i></div>
+              <span class="step-label">Drying</span>
+            </div>
+            <div class="stepper-line"></div>
+            <div class="stepper-step" id="step-3">
+              <div class="step-icon"><i class="bi bi-layers-fill"></i></div>
+              <span class="step-label">Folding</span>
+            </div>
+            <div class="stepper-line"></div>
+            <div class="stepper-step" id="step-4">
+              <div class="step-icon"><i class="bi bi-check2-all"></i></div>
+              <span class="step-label">Ready</span>
+            </div>
+          </div>
+
+          <!-- Progress Bar -->
+          <div class="ls-progress-track">
+            <div class="ls-progress-fill" id="orderProgressFill" style="width: 0%"></div>
+          </div>
+
+          <!-- ETA + Stage Label -->
+          <div class="d-flex justify-content-between align-items-center mt-2">
+            <span class="stage-current-label" id="stageLabelText">
+              <i class="bi bi-hourglass-split me-1"></i>Stage: <strong>Awaiting</strong>
+            </span>
+            <span class="eta-label" id="etaLabel">ETA: ~2h 30m</span>
+          </div>
+
+          <!-- Simulate Button -->
+          <button class="ls-btn-primary w-100 mt-3" onclick="simulateProgress()">
+            <i class="bi bi-play-circle-fill me-2"></i>Simulate Update
+          </button>
+        </div>
+
+        <!-- OCCUPANCY TRACKER -->
+        <div class="ls-card mb-4">
+          <div class="card-section-label">
+            <i class="bi bi-people-fill me-2"></i>Shop Occupancy
+          </div>
+
+          <!-- Traffic Light Widget -->
+          <div class="traffic-light-container">
+            <div class="traffic-light-housing">
+              <div class="traffic-bulb red" id="tl-red"></div>
+              <div class="traffic-bulb yellow" id="tl-yellow"></div>
+              <div class="traffic-bulb green active-bulb" id="tl-green"></div>
+            </div>
+            <div class="occupancy-info">
+              <h4 class="occupancy-status" id="occupancyStatusText">Low Traffic</h4>
+              <p class="occupancy-desc" id="occupancyDescText">Shop is not busy. Great time to visit!</p>
+              <div class="occupancy-meter">
+                <div class="occ-meter-fill" id="occMeterFill" style="width: 25%; background: var(--green)"></div>
+              </div>
+              <p class="occ-capacity-text" id="occCapacityText">3 / 12 slots occupied</p>
+            </div>
+          </div>
+
+          <!-- Green Zone Discount Banner -->
+          <div class="discount-banner" id="discountBanner">
+            <div class="discount-icon"><i class="bi bi-tag-fill"></i></div>
+            <div>
+              <p class="discount-title mb-0">🎉 Green Zone Discount Active!</p>
+              <p class="discount-sub mb-0">10% OFF your next load — visit us now!</p>
+            </div>
+          </div>
+
+          <!-- Occupancy Cycle Button -->
+          <button class="ls-btn-outline w-100 mt-3" onclick="cycleOccupancy()">
+            <i class="bi bi-arrow-repeat me-2"></i>Change Occupancy Level
+          </button>
+        </div>
+
+      </div><!-- /container -->
+    </div><!-- /viewCustomer -->
+
+
+    <!-- =========================================================
+         VIEW 2: ADMIN / ATTENDANT DASHBOARD
+    ========================================================= -->
+    <div id="viewAdmin" class="ls-view">
+
+      <div class="container-fluid py-4 px-4">
+
+        <!-- Dashboard Header -->
+        <div class="admin-header mb-4">
+          <div>
+            <h2 class="admin-title">Admin Dashboard</h2>
+            <p class="admin-subtitle">LavadaSmart Operations Center · Branch 01</p>
+          </div>
+          <div class="admin-header-actions">
+            <span class="admin-status-chip">
+              <span class="pulse-dot"></span> Live
+            </span>
+          </div>
+        </div>
+
+        <div class="row g-4">
+
+          <!-- LEFT COLUMN -->
+          <div class="col-lg-8">
+
+            <!-- QUICK ACTION: Scan QR -->
+            <div class="ls-card admin-card mb-4">
+              <div class="card-section-label">
+                <i class="bi bi-qr-code-scan me-2"></i>Quick Actions
+              </div>
+              <div class="d-flex flex-wrap gap-3 mt-3">
+                <button class="ls-btn-primary" onclick="scanQR()">
+                  <i class="bi bi-qr-code-scan me-2"></i>Scan QR Code
+                </button>
+                <button class="ls-btn-outline" onclick="markAllReady()">
+                  <i class="bi bi-bell-fill me-2"></i>Notify All Ready
+                </button>
+                <button class="ls-btn-ghost" onclick="refreshQueue()">
+                  <i class="bi bi-arrow-clockwise me-2"></i>Refresh Queue
+                </button>
+              </div>
+            </div>
+
+            <!-- ACTIVE QUEUE TABLE -->
+            <div class="ls-card admin-card mb-4">
+              <div class="d-flex justify-content-between align-items-center mb-3">
+                <div class="card-section-label mb-0">
+                  <i class="bi bi-table me-2"></i>Active Queue
+                </div>
+                <span class="queue-count-badge" id="queueCountBadge">5 Active</span>
+              </div>
+
+              <div class="table-responsive">
+                <table class="table ls-table align-middle mb-0">
+                  <thead>
+                    <tr>
+                      <th>Load ID</th>
+                      <th>Customer</th>
+                      <th>Machine #</th>
+                      <th>Status</th>
+                      <th>Action</th>
+                    </tr>
+                  </thead>
+                  <tbody id="queueTableBody">
+                    <!-- Populated by JS -->
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+          </div><!-- /left col -->
+
+          <!-- RIGHT COLUMN -->
+          <div class="col-lg-4">
+
+            <!-- SMS TRIGGER CARD -->
+            <div class="ls-card admin-card mb-4">
+              <div class="card-section-label">
+                <i class="bi bi-chat-dots-fill me-2"></i>SMS Notification
+              </div>
+              <p class="admin-help-text mt-2">Send a pickup notification to the customer.</p>
+              <div class="sms-preview-box">
+                <div class="sms-from">LavadaSmart</div>
+                <div class="sms-body">
+                  "Hi Juan! Your laundry (LS9024) is clean and ready for pickup. Thank you! 💙"
+                </div>
+              </div>
+              <button class="ls-btn-primary w-100 mt-3" onclick="triggerSMS()">
+                <i class="bi bi-send-fill me-2"></i>Mark as Ready & Send SMS
+              </button>
+            </div>
+
+            <!-- INVENTORY MINI-WIDGET -->
+            <div class="ls-card admin-card mb-4">
+              <div class="card-section-label">
+                <i class="bi bi-box-seam-fill me-2"></i>Inventory Levels
+              </div>
+              <div class="inventory-list mt-3" id="inventoryList">
+                <!-- Populated by JS -->
+              </div>
+              <button class="ls-btn-ghost w-100 mt-2" onclick="restockInventory()">
+                <i class="bi bi-plus-circle me-2"></i>Restock All
+              </button>
+            </div>
+
+            <!-- MACHINE STATUS MINI WIDGET -->
+            <div class="ls-card admin-card">
+              <div class="card-section-label">
+                <i class="bi bi-hdd-stack-fill me-2"></i>Machine Status
+              </div>
+              <div class="machine-grid mt-3" id="machineGrid">
+                <!-- Populated by JS -->
+              </div>
+            </div>
+
+          </div><!-- /right col -->
+
+        </div><!-- /row -->
+      </div>
+    </div><!-- /viewAdmin -->
+
+  </main><!-- /ls-main -->
+
+
+  <!-- ============================================================
+       SMS MODAL
+  ============================================================ -->
+  <div class="modal fade" id="smsModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content ls-modal">
+        <div class="modal-header border-0 pb-0">
+          <div class="modal-icon-wrap">
+            <i class="bi bi-chat-dots-fill"></i>
+          </div>
+        </div>
+        <div class="modal-body text-center px-4 pb-2">
+          <h5 class="modal-title-text">SMS Sent Successfully!</h5>
+          <p class="modal-sub">Notification delivered to customer.</p>
+
+          <!-- Simulated Phone Mockup -->
+          <div class="phone-mockup">
+            <div class="phone-notch"></div>
+            <div class="phone-screen">
+              <div class="sms-bubble">
+                <div class="sms-sender">LavadaSmart</div>
+                <div class="sms-text">Your laundry is ready for pickup! 🧺<br>Load ID: LS9024<br>Branch 01 · Thank you!</div>
+                <div class="sms-time">Just now</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="modal-footer border-0 pt-0 justify-content-center">
+          <button type="button" class="ls-btn-primary px-5" data-bs-dismiss="modal">
+            <i class="bi bi-check-circle me-2"></i>Done
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================================================
+       FOOTER
+  ============================================================ -->
+  <footer class="ls-footer">
+    <span>LavadaSmart &copy; 2026</span>
+    <span class="footer-dot">·</span>
+    <span>Smart Laundry Solutions</span>
+    <span class="footer-dot">·</span>
+    <span>Branch 01</span>
+  </footer>
+
+
+  <!-- Bootstrap 5 JS Bundle -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <!-- App Logic -->
+  <script src="app.js"></script>
+</body>
+</html>
